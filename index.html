@@ -32,25 +32,33 @@
         <p class="intro">I study how parallel robots deform under load and how that affects their assembly. My work in marine robotics focused on coordinating a surface vehicle, a tethered underwater robot, and their winch.</p>
         <div class="actions">
           <a class="button" href="assets/cv.pdf" download="David_Eskoundos_CV.pdf">Download CV (PDF)</a>
-          <a class="text-link" href="#contact">Contact</a>
+          <a class="text-link" href="#selected-work">View Selected Work</a>
         </div>
       </div>
       <figure class="portrait"><img src="assets/david-eskoundos.webp" width="640" height="640" fetchpriority="high" alt="Portrait of David Eskoundos in a navy blazer"></figure>
     </div>
-    <div class="work-surface"><div class="wrap work-grid">
-      <section id="research" class="work-item">
-        <p class="work-label">Doctoral Research</p>
-        <h2><a href="research.html">Parallel-Robot Mechanics</a></h2>
-        <p>How do small manufacturing errors and elastic deformation affect whether a stiff parallel robot can be assembled?</p>
-        <img src="assets/parallel-robot.svg" width="640" height="360" loading="lazy" alt="Concept sketch of several rigid links connecting a robot base to a common moving platform">
-      </section>
-      <section id="projects" class="work-item">
-        <p class="work-label">Featured Project</p>
-        <h2><a href="projects/usv-rov-winch.html">USV–ROV–Winch Coordination</a></h2>
-        <p>Control and an operator interface for a pair of marine robots that need to move together while managing a shared tether.</p>
-        <img src="assets/marine-system.svg" width="640" height="360" loading="lazy" alt="A surface vehicle carries a winch that manages the tether to an underwater vehicle">
-      </section>
-    </div></div>
+    <section class="work-surface" aria-labelledby="selected-work">
+      <div class="wrap work-content">
+        <h2 class="work-heading" id="selected-work" tabindex="-1">Selected Work</h2>
+        <div class="work-grid">
+          <section id="research" class="work-item">
+            <p class="work-label">Doctoral Research</p>
+            <h3><a href="research.html">Parallel-Robot Mechanics</a></h3>
+            <p>How do small manufacturing errors and elastic deformation affect whether a stiff parallel robot can be assembled?</p>
+            <p>My related ICINCO paper uses a cantilever beam to test how finite element modeling choices affect estimates of link compliance.</p>
+          </section>
+          <section id="projects" class="work-item">
+            <p class="work-label">Featured Project</p>
+            <h3><a href="projects/usv-rov-winch.html">USV–ROV–Winch Coordination</a></h3>
+            <p>Control and an operator interface for a pair of marine robots that need to move together while managing a shared tether.</p>
+            <figure class="work-figure">
+              <img src="assets/pool-square-test.webp" width="1120" height="505" loading="lazy" alt="Yellow surface vehicle carrying the winch beside the tethered blue underwater robot in the test pool">
+              <figcaption>Square-path pool test with the winch active and the surface vehicle stationary (Run B). Source: David Eskoundos’s master’s thesis, Fig. 8.9.</figcaption>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </section>
     <section class="wrap editorial" id="publications">
       <h2>Selected Publications</h2>
       <ol class="papers">
