@@ -41,12 +41,7 @@
       <div class="wrap work-content">
         <h2 class="work-heading" id="selected-work" tabindex="-1">Selected Work</h2>
         <div class="work-grid">
-          <section id="research" class="work-item">
-            <p class="work-label">Doctoral Research</p>
-            <h3><a href="research.html">Parallel-Robot Mechanics</a></h3>
-            <p>How do small manufacturing errors and elastic deformation affect whether a stiff parallel robot can be assembled?</p>
-          </section>
-          <section id="projects" class="work-item">
+          <section id="projects" class="work-item work-featured">
             <p class="work-label">Featured Project</p>
             <h3><a href="projects/usv-rov-winch.html">USV–ROV–Winch Coordination</a></h3>
             <p>I built the project-specific ROS 2 stack for the surface vehicle, underwater robot, and winch, tying vehicle control, telemetry, cameras, joystick input, and tether sensing into a single PyQt5 operator interface.</p>
@@ -54,6 +49,16 @@
               <img src="assets/pool-square-test.webp" width="1120" height="505" loading="lazy" alt="Yellow surface vehicle carrying the winch beside the tethered blue underwater robot in the test pool">
               <figcaption>Square-path pool test with the winch active and the surface vehicle stationary (Run B). Source: David Eskoundos’s master’s thesis, Fig. 8.9.</figcaption>
             </figure>
+          </section>
+          <section class="work-item work-secondary" id="bluerov2">
+            <p class="work-label">Engineering Project</p>
+            <h3><a href="projects/bluerov2-search-and-recovery.html">Underwater Search and Recovery with BlueROV2</a></h3>
+            <p>At CIRTESU, our team combined computer vision, ROS 2 control, and a custom 3D-printed gripper to grasp a submerged box in pool trials.</p>
+          </section>
+          <section id="research" class="work-item work-secondary">
+            <p class="work-label">Doctoral Research</p>
+            <h3><a href="research.html">Parallel-Robot Mechanics</a></h3>
+            <p>How do small manufacturing errors and elastic deformation affect whether a stiff parallel robot can be assembled?</p>
           </section>
         </div>
       </div>

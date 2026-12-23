@@ -145,3 +145,18 @@ address { font-style: normal; }
   .work-grid { gap: 2.45rem; }
   .article-figure, .article-body { grid-column: auto; grid-row: auto; }
 }
+
+/* Selected Work and CIRTESU case study */
+.work-grid { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); row-gap: clamp(1rem, 4vw, 2.5rem); }
+.work-featured { grid-row: span 2; }
+.work-secondary { padding-top: .85rem; border-top: 1px solid var(--line); }
+.work-secondary h3 { font-size: clamp(1.75rem, 3vw, 2.35rem); }
+.work-secondary p:not(.work-label) { margin-bottom: 0; }
+.recovery-case .article-head h1 { max-width: 21ch; }
+.recovery-team { font-size: .95rem; margin-top: .3rem; }
+.recovery-actions { margin-top: .95rem; }
+@media (max-width: 43rem) {
+  .work-grid { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
+  .work-featured { grid-row: auto; }
+  .recovery-case .article-head h1 { font-size: clamp(2.52rem, 8vw, 3.25rem); }
+}

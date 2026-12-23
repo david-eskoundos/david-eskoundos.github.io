@@ -21,3 +21,8 @@
 - Source: David Eskoundos's master's thesis, Fig. 7.1, printed p. 50 (PDF p. 67).
 - Original: [`detailed_nodes.png` in the public HMI_ROV_USV source repository](https://github.com/david-eskoundos/HMI_ROV_USV/blob/d427f67243dfa8e7132d83c3ada4a2263bebf1b2/detailed_nodes.png), 5476 × 4856 px. The RGB pixels and transparency mask match the image embedded in the thesis exactly.
 - The full-size link opens the original from GitHub so readers can zoom to the node labels. The repository does not declare an image license, and permission under the internship agreement was not established. No image or thumbnail was copied into the site.
+
+## BlueROV2 project figures
+
+- [*Final Report - CIRTESU*](https://github.com/david-eskoundos/Autonomous-Search-And-Recovery-SAR-of-Underwater-Objects-using-BlueROV2/blob/b8f9f1dd5e06f617ab5ef0a8b45e6910e1d852e8/Bluerov_Cirtesu_Report.pdf), by David Eskoundos and Shubh Singhal: Figure 4 (PDF p. 2) shows the assembled gripper design; Figure 9 (PDF p. 4) shows a camera frame with YOLOv5 detections of the target box and handle.
+- Figure 9 is the preferred lead because it shows the perception system at work and makes better use of the case-study column width. Figure 4 is a narrow design rendering, not an in-pool photo. No separate image rights notice was found in the report and the public repository does not declare a license. The public-safe commit links to the report without rehosting either figure; Figure 9's lossless export is in the separate private preview only.
