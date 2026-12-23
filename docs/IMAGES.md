@@ -11,16 +11,13 @@
 - The thesis's Fig. 8.6 (printed p. 75) shows the pool setup. Fig. 8.9 was chosen because it clearly shows both vehicles during the square-path comparison described on the page.
 - Fig. 5.4 (printed p. 34, viewer p. 51) shows the ROV camera and control settings in active and basic views. Fig. 5.5 was a closer fit for the case study because it shows the tether measurements and speed controls in a single tab.
 - `Poster_Symposium___NTNU (5).pdf`, p. 1: Fig. 1 is a composite system overview, and Figs. 2 and 3 are architecture diagrams. These are less direct evidence of the pool test than Fig. 8.9.
-- `HMI_ROV_USV-main.zip`: `HMI_ROV_USV-main/detailed_nodes.png` is an architecture diagram, not an operator screenshot or pool frame. The archive and nested ZIPs have no other standalone photo, screenshot, or video entries. The recorded data are not packaged with the portfolio.
 - The thesis credits Fig. 6.1 as adapted from Ornella Tortorici's thesis. It was not used. No third-party figure or stock imagery was added. This source list is not a statement of general reuse rights.
 - Published cantilever benchmark: [ICINCO paper](https://www.scitepress.org/Papers/2026/152211/152211.pdf), Fig. 2, printed p. 424 (PDF p. 3), by David Eskoundos, Anatol Pashkevich, Kevin Subrin, and Stéphane Caro. This review commit links to the figure in the paper. The publisher declares [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); republication for this portfolio was not established. The official LS2N and ANR RAPHy records did not supply an alternative project image with confirmed reuse terms.
 
 
-## Linked architecture diagram (not hosted by the portfolio)
+## Architecture diagram (not hosted)
 
-- Source: David Eskoundos's master's thesis, Fig. 7.1, printed p. 50 (PDF p. 67).
-- Original: [`detailed_nodes.png` in the public HMI_ROV_USV source repository](https://github.com/david-eskoundos/HMI_ROV_USV/blob/d427f67243dfa8e7132d83c3ada4a2263bebf1b2/detailed_nodes.png), 5476 × 4856 px. The RGB pixels and transparency mask match the image embedded in the thesis exactly.
-- The full-size link opens the original from GitHub so readers can zoom to the node labels. The repository does not declare an image license, and permission under the internship agreement was not established. No image or thumbnail was copied into the site.
+The marine case study cites David Eskoundos's master's thesis, Fig. 7.1, printed p. 50 (PDF p. 67). The original is not publicly accessible and is not copied into the site.
 
 ## BlueROV2 project figures
 

@@ -31,6 +31,7 @@ a { color: inherit; text-underline-offset: .24em; text-decoration-thickness: .08
 a:hover { color: var(--accent); text-decoration-thickness: .14em; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 main:focus { outline-offset: -4px; }
+main.wrap:focus { outline-offset: 4px; }
 h1, h2, h3, p, figure { margin: 0; }
 h1, h2, h3 { text-wrap: balance; line-height: 1.08; }
 h1, h2 { font-family: var(--serif); font-weight: 550; }
@@ -107,10 +108,9 @@ address { font-style: normal; }
 .article-body p { max-width: 68ch; }
 .article-body p + p { margin-top: .75rem; }
 .details-list { display: grid; gap: .75rem; margin: 1rem 0 0; padding-left: 1.3rem; }
-.manuscript-status, .article-body .architecture-note { font-size: .87rem; }
+.manuscript-status { font-size: .87rem; }
 .article-body .manuscript-status { margin-top: .28rem; }
 .article-body .architecture-credit { color: var(--accent); font-size: .87rem; font-weight: 750; }
-.architecture-actions { margin-block: .95rem .7rem; }
 .hmi-example { margin-block: 1.05rem; }
 .hmi-figure { margin-top: .8rem; }
 .hmi-figure img { width: 100%; height: auto; border: 1px solid var(--line); }
@@ -206,3 +206,19 @@ address { font-style: normal; }
   .site-header nav ul { gap: 0 .35rem; }
   .site-header nav a { font-size: .78rem; }
 }
+
+.profile-overview { padding-top: clamp(1.55rem, 4vw, 3.25rem); }
+.profile-jumps { border-bottom: 1px solid var(--line); }
+.profile-jumps ul { gap: 0 clamp(1rem, 4vw, 2.2rem); }
+.profile-overview .editorial { padding-block: clamp(1.7rem, 4vw, 3.2rem); border-bottom: 1px solid var(--line); }
+.profile-overview .editorial > div { min-width: 0; }
+.profile-overview .cv-entry { align-items: start; }
+.profile-link { margin-top: .65rem; font-size: .91rem; font-weight: 750; }
+.profile-manuscript { border-block: 1px solid var(--line); padding: 1.1rem 0 .55rem; margin-top: .7rem; }
+.profile-manuscript h3 { margin-top: .25rem; max-width: 51ch; }
+.profile-manuscript a { font-size: .91rem; font-weight: 750; }
+
+.work-more { border-top: 1px solid var(--line); margin-top: clamp(1.6rem, 5vw, 3.2rem); padding-top: 1.1rem; }
+.project-index { padding: 0; margin: .3rem 0 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); column-gap: clamp(1.2rem, 4vw, 2.75rem); row-gap: .55rem; }
+.project-index a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; padding-block: .25rem; line-height: 1.35; }
+.project-index p { font-size: .92rem; max-width: 41ch; }

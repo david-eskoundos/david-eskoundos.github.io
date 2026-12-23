@@ -50,11 +50,6 @@
               <h3>ROS 2 System Architecture</h3>
               <p class="architecture-caption">The PyQt5 interface displays vehicle telemetry and camera feeds and sends operator commands. ROS 2 topics connect the surface and underwater vehicle controllers, the tether sensors, and the Arduino-driven winch, whose controller uses tether measurements to adjust cable speed.</p>
               <p class="architecture-credit">Source: David Eskoundos's master's thesis, Fig. 7.1, printed p. 50.</p>
-              <div class="actions architecture-actions">
-                <a class="button" href="https://raw.githubusercontent.com/david-eskoundos/HMI_ROV_USV/d427f67243dfa8e7132d83c3ada4a2263bebf1b2/detailed_nodes.png">View full-size diagram</a>
-                <a class="text-link" href="https://github.com/david-eskoundos/HMI_ROV_USV">Public source repository</a>
-              </div>
-              <p class="architecture-note">The original diagram opens from GitHub. Zoom in to read the node and topic labels. The repository is a source snapshot; hardware reproducibility has not been verified.</p>
             </div>
             <p>The stack built on COSMER's existing surface vehicle and winch hardware and the BlueROV2. The vehicles already used BlueOS, and the BlueROV2's Pixhawk ran ArduSub. I used upstream MAVROS and Madgwick filtering, and integrated signals from Charly Peraud's existing V-shaped tether sensing rig and processing software into the operator interface and control loops.</p>
             <div class="hmi-example" id="winch-hmi">
