@@ -99,6 +99,10 @@ address { font-style: normal; }
 .article-body p { max-width: 68ch; }
 .article-body p + p { margin-top: .75rem; }
 .details-list { display: grid; gap: .75rem; margin: 1rem 0 0; padding-left: 1.3rem; }
+.hmi-example { margin-block: 1.05rem; }
+.hmi-figure { margin-top: .8rem; }
+.hmi-figure img { width: 100%; height: auto; border: 1px solid var(--line); }
+.hmi-figure figcaption { margin-top: .65rem; color: var(--body); font-size: .87rem; line-height: 1.55; }
 .article-figure { grid-column: 2; grid-row: 1; margin-top: .1rem; }
 @media (max-width: 54rem) {
   .hero { grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem); gap: 1.55rem; }

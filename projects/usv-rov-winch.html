@@ -45,6 +45,16 @@
           <section>
             <h2>What I Worked On</h2>
             <p>For my master's thesis, I designed and implemented a Python/PyQt5 operator interface and integrated the subsystems through ROS 2. The interface brings live telemetry, camera feeds, joystick assignment, and winch controls into one place.</p>
+            <div class="hmi-example" id="winch-hmi">
+              <p>In the Winch tab, the operator could monitor deployed cable length, commanded and measured cable speed, and both switch states. They could enable the winch controller, send a speed command, or stop the winch by sending a zero-speed command.</p>
+              <figure class="hmi-figure">
+                <picture>
+                  <source media="(max-width: 43rem)" srcset="../assets/hmi-winch-tab-detail.webp" width="600" height="817">
+                  <img src="../assets/hmi-winch-tab.webp" width="1850" height="1055" loading="lazy" alt="Winch tab showing cable length, commanded and measured cable speeds, left and right switch indicators, and speed controls with Publish and Stop buttons">
+                </picture>
+                <figcaption>Winch tab of the operator interface. Source: David Eskoundos's master's thesis, Fig. 5.5, printed p. 36. <a href="../assets/hmi-winch-tab.webp">View the full-size screenshot</a>.</figcaption>
+              </figure>
+            </div>
             <p>I developed a two-stage winch controller. The outer loop uses the measured distance between two tether buoys to set a cable speed. An Arduino-based feed-forward and PID loop then tracks that speed as the winch pays out or reels in.</p>
             <p>I also implemented a following method that uses two mechanical switches to sense whether the tether is pulling left or right. The surface vehicle uses those signals to adjust its heading and uses cable length as a rough estimate of separation for forward motion.</p>
           </section>
