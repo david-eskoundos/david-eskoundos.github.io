@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f7">
+  <meta name="description" content="David Eskoundos's master's thesis project on cooperative control and a ROS 2 operator interface for a surface vehicle, tethered underwater vehicle, and winch.">
+  <title>USV–ROV–Winch Coordination | David Eskoundos</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="../">David Eskoundos</a>
+      <nav aria-label="Main"><ul>
+        <li><a href="../#research">Research</a></li>
+        <li><a href="../#projects">Projects</a></li>
+        <li><a href="../#publications">Publications</a></li>
+        <li><a href="../#contact">Contact</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap">
+    <article>
+      <header class="article-head">
+        <a class="breadcrumb" href="../#projects">Back to Projects</a>
+        <h1>USV–ROV–Winch Coordination</h1>
+        <p class="article-context">2025 Master's Thesis at Laboratoire COSMER, Université de Toulon</p>
+        <p class="intro">When a tethered robot moves underwater, the surface vehicle and winch need to respond. This project brought the controls and feedback for all three into one operator interface.</p>
+      </header>
+      <div class="article-grid">
+        <figure class="article-figure">
+          <img src="../assets/pool-square-test.webp" width="1120" height="505" fetchpriority="high" alt="Yellow surface vehicle carrying the winch beside the tethered blue underwater robot in the test pool">
+          <figcaption>Square-path pool test with the winch active and the surface vehicle stationary (Run B). Source: David Eskoundos’s master’s thesis, Fig. 8.9.</figcaption>
+        </figure>
+        <div class="article-body">
+          <section>
+            <h2>The Coordination Problem</h2>
+            <p>The uncrewed surface vehicle (USV) carries the winch. The remotely operated vehicle (ROV) carries out the underwater inspection. The winch adjusts the amount of tether in the water. As the ROV moves, keeping an appropriate tether length requires coordinating the surface vehicle's motion and the winch instead of treating them as separate tasks.</p>
+          </section>
+          <section>
+            <h2>What I Worked On</h2>
+            <p>For my master's thesis, I designed and implemented a Python/PyQt5 operator interface and integrated the subsystems through ROS 2. The interface brings live telemetry, camera feeds, joystick assignment, and winch controls into one place.</p>
+            <div class="hmi-example" id="winch-hmi">
+              <p>In the Winch tab, the operator could monitor deployed cable length, commanded and measured cable speed, and both switch states. They could enable the winch controller, send a speed command, or stop the winch by sending a zero-speed command.</p>
+              <figure class="hmi-figure">
+                <picture>
+                  <source media="(max-width: 43rem)" srcset="../assets/hmi-winch-tab-detail.webp" width="600" height="817">
+                  <img src="../assets/hmi-winch-tab.webp" width="1850" height="1055" loading="lazy" alt="Winch tab showing cable length, commanded and measured cable speeds, left and right switch indicators, and speed controls with Publish and Stop buttons">
+                </picture>
+                <figcaption>Winch tab of the operator interface. Source: David Eskoundos's master's thesis, Fig. 5.5, printed p. 36. <a href="../assets/hmi-winch-tab.webp">View the full-size screenshot</a>.</figcaption>
+              </figure>
+            </div>
+            <p>I developed a two-stage winch controller. The outer loop uses the measured distance between two tether buoys to set a cable speed. An Arduino-based feed-forward and PID loop then tracks that speed as the winch pays out or reels in.</p>
+            <p>I also implemented a following method that uses two mechanical switches to sense whether the tether is pulling left or right. The surface vehicle uses those signals to adjust its heading and uses cable length as a rough estimate of separation for forward motion.</p>
+          </section>
+          <section>
+            <h2>Experiments and Limits</h2>
+            <p>In winch motor tests, commanded speeds ranged from 0.1 to 0.5&nbsp;m/s for payout and from 0.1 to 0.3&nbsp;m/s for retrieval. Cable-speed tracking had a root-mean-square error of 0.0218&nbsp;m/s and a maximum absolute error of 0.1508&nbsp;m/s. These measure the winch response to speed commands, not vehicle tracking or tether tension.</p>
+            <p>In the test pool, the team compared runs with and without active winch control while the ROV traced a 4-by-4-meter square at about 1&nbsp;m depth. With the winch inactive, an operator manually piloted the USV to follow the ROV, and the tether went slack and tangled. Of the three active-winch runs, one used a manually following USV and two held it stationary. No knots or thruster entanglement were observed in those three runs.</p>
+            <p>In a separate pool trial, the switch-based controller turned the USV toward the ROV, but a right-switch response overshot and triggered repeated corrections. Using cable length to set forward motion produced a zigzag path. This was a controlled proof of concept; the thesis reports no sea trials.</p>
+          </section>
+          <section>
+            <h2>People, Code, and Paper</h2>
+            <p>Raúl Marín Prades, Cédric Anthierens, and Charly Peraud supervised the thesis. The 2025 MIR Symposium poster lists David Eskoundos, Charly Peraud, Cédric Anthierens, and Raúl Marín, with Université de Toulon and Universitat Jaume I affiliations.</p>
+            <ul class="details-list">
+              <li><a href="https://github.com/david-eskoundos/HMI_ROV_USV">HMI_ROV_USV source repository</a>. This is a source snapshot; hardware reproducibility has not been verified.</li>
+              <li><a href="https://doi.org/10.1016/j.oceaneng.2026.126430">Related paper in Ocean Engineering</a>, by C. Peraud, D. Eskoundos, C. Anthierens, and V. Hugel (2026).</li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>David Eskoundos</span><a href="../#projects">Back to Projects</a></div></footer>
+</body>
+</html>
