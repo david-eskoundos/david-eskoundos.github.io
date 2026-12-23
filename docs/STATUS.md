@@ -1,22 +1,14 @@
-# Portfolio status
+# Portfolio publications review
 
-This local revision builds on `codex/portfolio-v1` at `194719288ce8fa0729d74d793d4d02e1bf5f2f05`, the original review commit. Run `git rev-parse HEAD` for the revision SHA. The existing GitHub draft is not updated by this handoff. Nothing from this revision has been pushed, merged, or deployed.
+This is a local review revision based on published `main` at `ddceb75f58655f221f4f85d4694219b7678e9c3e`. Nothing from this revision has been pushed, merged, or deployed.
 
-## What's in this version
+- The homepage lists the ICINCO conference paper, the Ocean Engineering journal article, and the HAL winch preprint once each. Each entry links to the relevant research or case-study section.
+- The research page distinguishes a published cantilever-benchmark study from ongoing parallel-robot assembly research. A separate Manuscripts Under Review section contains the author's exact title and status, with no specific venue, publication date, DOI, or preprint link.
+- The marine case study puts the author's project-specific ROS 2 stack and PyQt5 work up front, credits existing hardware and upstream components, and has two Related Papers entries. It keeps the pool-test image, the Winch tab HMI example, and the experiment wording from the published site.
+- The new ROS 2 System Architecture section credits thesis Fig. 7.1 and links to the full-size original and the public repository. The GitHub image matches the thesis figure pixel for pixel. The portfolio does not copy or embed it because republication permission was not established.
+- The [claim notes](CLAIMS.md) record the publisher, DOI, and HAL sources and explain why the earlier cooperative-control preprint is not listed separately. The requested HAL record has a scanR metadata fallback because the direct record did not reliably load during verification.
+- The site is static. The two CV routes still serve identical bytes. No original thesis, private manuscript, raw project files, or unapproved assets are included.
 
-- `index.html`: profile and supplied headshot, selected work, publications, and contact links. The hero's View Selected Work link jumps to the research and project entries.
-- `research.html`: text-led doctoral research overview with the original LS2N RAPHy link and an official ANR link as a fallback.
-- `projects/usv-rov-winch.html`: master's thesis project with an actual square-path pool frame. The case study distinguishes manual USV following from stationary USV runs and keeps the separate switch-based demonstration and winch-speed measurements in context.
-- `assets/site.css`: the shared layout, Newsreader and Manrope typography, and color palette are preserved. No JavaScript or production build is needed.
-- `assets/cv.pdf` and `cv.pdf`: both routes serve the same supplied CV byte for byte.
+To preview from the site directory, run `python3 -m http.server 4322 --bind 127.0.0.1`, then open `http://127.0.0.1:4322/`.
 
-From the site directory, run `python3 -m http.server 4322 --bind 127.0.0.1`, then open `http://127.0.0.1:4322/`. The complete [claim notes](CLAIMS.md) and [image source list](IMAGES.md) are included. Raw research files are not included or linked by the site.
-
-## Verification for this review
-
-Playwright and Chromium checked all three pages at 1440 × 900, 360 × 732, and 320 × 640. Checks included local links and fragments, keyboard focus and skip navigation, Selected Work jump and focus, the image dimensions and aspect ratios, no horizontal overflow, and the CV filename and bytes. There were no console/page errors, failed requests, or automated axe WCAG 2.0/2.1 A/AA violations. Desktop and mobile screenshots were inspected. LS2N and its ANR fallback both opened during this revision; the fallback remains available for intermittent LS2N errors.
-
-## Open items
-
-- No matching PhD imagery was supplied. The research pages use text, not a marine or generic replacement image.
-- The HMI code link is a public source snapshot, not an established hardware-ready release. The raw thesis, poster, archives, slides, and test logs are not included. The original portrait stays outside the checkout.
+Checks: Playwright Chromium at 1440, 360, and 320 px; no horizontal overflow; all local pages and anchor targets; skip-link focus; automated axe WCAG A/AA checks; actual CV download bytes and filename; responsive HMI image and full-size target; and the pool photo. The ICINCO PDF, publisher records, and DOI destinations were confirmed. The direct HAL record was identified through HAL's metadata but did not load reliably in the browser. The scanR fallback displayed the intended record. Desktop and mobile publication and architecture sections were visually checked. The full-size architecture link returned the exact GitHub source bytes.

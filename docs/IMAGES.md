@@ -14,3 +14,10 @@
 - `HMI_ROV_USV-main.zip`: `HMI_ROV_USV-main/detailed_nodes.png` is an architecture diagram, not an operator screenshot or pool frame. The archive and nested ZIPs have no other standalone photo, screenshot, or video entries. The recorded data are not packaged with the portfolio.
 - The thesis credits Fig. 6.1 as adapted from Ornella Tortorici's thesis. It was not used. No third-party figure or stock imagery was added. This source list is not a statement of general reuse rights.
 - No matching PhD image was supplied. The homepage research entry and doctoral research page are text-led; the marine photo appears only with the marine project.
+
+
+## Linked architecture diagram (not hosted by the portfolio)
+
+- Source: David Eskoundos's master's thesis, Fig. 7.1, printed p. 50 (PDF p. 67).
+- Original: [`detailed_nodes.png` in the public HMI_ROV_USV source repository](https://github.com/david-eskoundos/HMI_ROV_USV/blob/d427f67243dfa8e7132d83c3ada4a2263bebf1b2/detailed_nodes.png), 5476 × 4856 px. The RGB pixels and transparency mask match the image embedded in the thesis exactly.
+- The full-size link opens the original from GitHub so readers can zoom to the node labels. The repository does not declare an image license, and permission under the internship agreement was not established. No image or thumbnail was copied into the site.

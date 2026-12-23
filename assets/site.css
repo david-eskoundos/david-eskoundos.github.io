@@ -74,8 +74,16 @@ nav a:hover { text-decoration: underline; }
 .work-figure figcaption, .article-figure figcaption { margin-top: .65rem; color: var(--body); font-size: .87rem; line-height: 1.55; }
 .editorial { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1rem clamp(1.5rem, 5vw, 4.4rem); padding-block: clamp(2.9rem, 6vw, 5.3rem); }
 .papers { list-style: none; margin: 0; padding: 0; }
-.papers li { border-top: 1px solid var(--line); padding: 1rem 0 1.25rem; }
-.papers h3 { margin: .2rem 0 .33rem; }
+.paper { border-top: 1px solid var(--line); padding: 1rem 0 1.25rem; }
+.paper h3 { margin: .2rem 0 .33rem; max-width: 58ch; overflow-wrap: anywhere; }
+.paper p { max-width: 66ch; }
+.paper p + p { margin-top: .46rem; }
+.page-range { white-space: nowrap; }
+.paper .paper-links { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .15rem; font-size: .86rem; font-weight: 750; }
+.paper-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.article-body .paper { padding-bottom: .8rem; }
+.article-body div.paper { margin-top: 1rem; }
+.article-body .papers { margin-top: .85rem; }
 .contact-band { color: var(--white); background: var(--ink); }
 .contact-band p { color: #d5e6e9; margin-top: .3rem; }
 .contact-list { gap: .15rem 1.4rem; max-width: 49rem; }
@@ -99,6 +107,10 @@ address { font-style: normal; }
 .article-body p { max-width: 68ch; }
 .article-body p + p { margin-top: .75rem; }
 .details-list { display: grid; gap: .75rem; margin: 1rem 0 0; padding-left: 1.3rem; }
+.manuscript-status, .article-body .architecture-note { font-size: .87rem; }
+.article-body .manuscript-status { margin-top: .28rem; }
+.article-body .architecture-credit { color: var(--accent); font-size: .87rem; font-weight: 750; }
+.architecture-actions { margin-block: .95rem .7rem; }
 .hmi-example { margin-block: 1.05rem; }
 .hmi-figure { margin-top: .8rem; }
 .hmi-figure img { width: 100%; height: auto; border: 1px solid var(--line); }

@@ -45,12 +45,11 @@
             <p class="work-label">Doctoral Research</p>
             <h3><a href="research.html">Parallel-Robot Mechanics</a></h3>
             <p>How do small manufacturing errors and elastic deformation affect whether a stiff parallel robot can be assembled?</p>
-            <p>My related ICINCO paper uses a cantilever beam to test how finite element modeling choices affect estimates of link compliance.</p>
           </section>
           <section id="projects" class="work-item">
             <p class="work-label">Featured Project</p>
             <h3><a href="projects/usv-rov-winch.html">USV–ROV–Winch Coordination</a></h3>
-            <p>Control and an operator interface for a pair of marine robots that need to move together while managing a shared tether.</p>
+            <p>I built the project-specific ROS 2 stack for the surface vehicle, underwater robot, and winch, tying vehicle control, telemetry, cameras, joystick input, and tether sensing into a single PyQt5 operator interface.</p>
             <figure class="work-figure">
               <img src="assets/pool-square-test.webp" width="1120" height="505" loading="lazy" alt="Yellow surface vehicle carrying the winch beside the tethered blue underwater robot in the test pool">
               <figcaption>Square-path pool test with the winch active and the surface vehicle stationary (Run B). Source: David Eskoundos’s master’s thesis, Fig. 8.9.</figcaption>
@@ -61,18 +60,42 @@
     </section>
     <section class="wrap editorial" id="publications">
       <h2>Selected Publications</h2>
-      <ol class="papers">
-        <li>
-          <p class="paper-meta">ICINCO 2026, Vol. 1, pp. 422–429</p>
-          <h3><a href="https://www.scitepress.org/Papers/2026/152211/152211.pdf">Influence of FEA Modeling Parameters on the Accuracy of Robot-Link Compliance Identification</a></h3>
-          <p>D. Eskoundos, A. Pashkevich, K. Subrin, and S. Caro</p>
+      <ul class="papers" role="list">
+        <li class="paper">
+          <p class="paper-meta">Conference paper · ICINCO 2026, Vol. 1, <span class="page-range">pp. 422–429</span></p>
+          <h3>Influence of FEA Modeling Parameters on the Accuracy of Robot-Link Compliance Identification</h3>
+          <p>David Eskoundos, Anatol Pashkevich, Kevin Subrin, and Stéphane Caro</p>
+          <p>A cantilever beam provides an analytical reference for testing how mesh resolution across the beam and around virtual sensors, and the choice of finite elements, affect estimates of robot-link compliance.</p>
+          <p class="paper-links">
+            <a href="https://www.scitepress.org/Papers/2026/152211/152211.pdf">Read Paper (PDF)</a>
+            <a href="https://www.scitepress.org/Link.aspx?doi=10.5220/0015221100004979" aria-label="Publisher record for the ICINCO paper">Publisher record</a>
+            <a href="https://doi.org/10.5220/0015221100004979" aria-label="DOI for the ICINCO paper">DOI</a>
+            <a href="research.html#published-research">Research context</a>
+          </p>
         </li>
-        <li>
-          <p class="paper-meta">Ocean Engineering, Vol. 362, Article 126430, 2026</p>
-          <h3><a href="https://doi.org/10.1016/j.oceaneng.2026.126430">New cooperative control strategies for trajectory and positioning of a surface and an underwater tethered robots system</a></h3>
-          <p>C. Peraud, D. Eskoundos, C. Anthierens, and V. Hugel</p>
+        <li class="paper">
+          <p class="paper-meta">Journal article · <cite>Ocean Engineering</cite>, Vol. 362, article 126430, 2026</p>
+          <h3>New cooperative control strategies for trajectory and positioning of a surface and an underwater tethered robots system</h3>
+          <p>Charly Peraud, David Eskoundos, Cédric Anthierens, and Vincent Hugel</p>
+          <p>Describes how the surface vehicle uses active tether management to follow the underwater robot and estimate its position relative to the surface vehicle.</p>
+          <p class="paper-links">
+            <a href="https://www.sciencedirect.com/science/article/pii/S002980182602264X" aria-label="Publisher record for the Ocean Engineering article">Publisher record</a>
+            <a href="https://doi.org/10.1016/j.oceaneng.2026.126430" aria-label="DOI for the Ocean Engineering article">DOI</a>
+            <a href="projects/usv-rov-winch.html#related-papers">Case study</a>
+          </p>
         </li>
-      </ol>
+        <li class="paper">
+          <p class="paper-meta">Preprint · 2025</p>
+          <h3>Design of a Smart Tether Winch for an Autonomous ROV/USV System</h3>
+          <p>Charly Peraud, David Eskoundos, Cédric Anthierens, and Vincent Hugel</p>
+          <p>Describes the winch and the V-shaped tether sensor near the underwater robot, and how they work together to adjust the amount of cable in the water. The design was tested in water tanks.</p>
+          <p class="paper-links">
+            <a href="https://hal.science/hal-05248903v1">HAL record</a>
+            <a href="https://scanr.enseignementsup-recherche.gouv.fr/publications/halhal-05248903">Metadata (scanR)</a>
+            <a href="projects/usv-rov-winch.html#related-papers">Case study</a>
+          </p>
+        </li>
+      </ul>
     </section>
     <section class="contact-band" id="contact"><div class="wrap editorial">
       <div><h2>Contact</h2><p>Based in Nantes, France.</p></div>
