@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f7">
+  <meta name="description" content="David Eskoundos's doctoral research on elastic behavior and assembly in overconstrained parallel robots, part of the RAPHy project at LS2N and IMT Atlantique.">
+  <title>Parallel-Robot Mechanics | David Eskoundos</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to Content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="./">David Eskoundos</a>
+      <nav aria-label="Main"><ul>
+        <li><a href="./#research">Research</a></li>
+        <li><a href="./#projects">Projects</a></li>
+        <li><a href="./#publications">Publications</a></li>
+        <li><a href="./#contact">Contact</a></li>
+      </ul></nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="wrap">
+    <article>
+      <header class="article-head">
+        <a class="breadcrumb" href="./#research">Back to Research</a>
+        <h1>Parallel-Robot Mechanics</h1>
+        <p class="article-context">Doctoral Research at LS2N &amp; IMT Atlantique</p>
+        <p class="intro">Extra constraints can make a parallel robot stiffer, but they can also make it harder to assemble. My PhD investigates how small geometric errors and elastic deformation affect whether these robots can be assembled.</p>
+      </header>
+      <div class="article-grid">
+        <figure class="article-figure">
+          <img src="assets/parallel-robot.svg" width="640" height="360" fetchpriority="high" alt="Concept sketch of a load applied to a moving platform supported by multiple links">
+          <figcaption>Several links connect to the same platform, so a small error in one link can affect how the whole mechanism fits together. Concept sketch, not a RAPHy hardware drawing.</figcaption>
+        </figure>
+        <div class="article-body">
+          <section>
+            <h2>Why Assembly Gets Complicated</h2>
+            <p>In a parallel robot, several chains connect the base to one moving platform. An overconstrained design adds constraints beyond those needed to guide the intended motion. If the real parts differ slightly from their nominal dimensions, the chains may not line up unless some parts deform. The research asks when assembly is possible and how to account for that deformation.</p>
+            <p>This work is part of <a href="https://www.ls2n.fr/projet/raphy/">RAPHy</a>, a project that studies lightweight, stiff parallel robots for machining and drilling large structures.</p>
+          </section>
+          <section>
+            <h2>Modeling Link Compliance</h2>
+            <p>Compliance measures how a part moves under forces and moments. Our ICINCO paper uses finite element analysis (FEA) to identify a robot link's 6-by-6 compliance matrix. We use a cantilever beam with an analytical reference to study how the mesh, virtual sensor region, and element choice affect accuracy and computation time.</p>
+            <p><a href="https://www.scitepress.org/Papers/2026/152211/152211.pdf">Read the ICINCO paper (PDF)</a></p>
+          </section>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><span>David Eskoundos</span><a href="./#publications">All Selected Publications</a></div></footer>
+</body>
+</html>
