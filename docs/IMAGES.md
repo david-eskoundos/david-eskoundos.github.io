@@ -15,11 +15,26 @@
 - Published cantilever benchmark: [ICINCO paper](https://www.scitepress.org/Papers/2026/152211/152211.pdf), Fig. 2, printed p. 424 (PDF p. 3), by David Eskoundos, Anatol Pashkevich, Kevin Subrin, and Stéphane Caro. This review commit links to the figure in the paper. The publisher declares [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/); republication for this portfolio was not established. The official LS2N and ANR RAPHy records did not supply an alternative project image with confirmed reuse terms.
 
 
-## Architecture diagram (not hosted)
+## Architecture diagram (earlier release)
 
-The marine case study cites David Eskoundos's master's thesis, Fig. 7.1, printed p. 50 (PDF p. 67). The original is not publicly accessible and is not copied into the site.
+The marine case study cites David Eskoundos's master's thesis, Fig. 7.1, printed p. 50 (PDF p. 67). The earlier release did not host the original. The follow-up below uses the author-approved thesis figure without linking the private repository.
 
 ## BlueROV2 project figures
 
 - [*Final Report - CIRTESU*](https://github.com/david-eskoundos/Autonomous-Search-And-Recovery-SAR-of-Underwater-Objects-using-BlueROV2/blob/b8f9f1dd5e06f617ab5ef0a8b45e6910e1d852e8/Bluerov_Cirtesu_Report.pdf), by David Eskoundos and Shubh Singhal: Figure 4 (PDF p. 2) shows the assembled gripper design; Figure 9 (PDF p. 4) shows a camera frame with YOLOv5 detections of the target box and handle.
-- Figure 9 is the preferred lead because it shows the perception system at work and makes better use of the case-study column width. Figure 4 is a narrow design rendering, not an in-pool photo. No separate image rights notice was found in the report and the public repository does not declare a license. The public-safe commit links to the report without rehosting either figure; Figure 9's lossless export is in the separate private preview only.
+- Figure 9 was reviewed for the earlier release because it illustrates the perception system. Figure 4 is a narrow design rendering, not an in-pool photo. No separate image rights notice was found in the report and the public repository does not declare a license. The site links to the report rather than rehosting either report figure. The follow-up uses a separate approved presentation still.
+
+## Project media follow-up
+
+| Published media | Source and web treatment |
+| --- | --- |
+| Complete marine system | David Eskoundos's master's thesis, Fig. 4.1, printed p. 18 (PDF p. 35). The full-size link preserves the extracted figure at 1280 × 720 as a WebP. Local lab network addresses are covered on both the preview and full-size derivative. |
+| ROS 2 diagram | Same thesis, Fig. 7.1, printed p. 50 (PDF p. 67). The superseding release serves the extracted 5476 × 4856 illustration as a local PNG, with responsive WebP previews. The private code repository and the full thesis are not redistributed. |
+| Eureka | Portfolio slide 5, original screen recording and its thumbnail frame. The site credits the related upstream Eureka research without rehosting its overview graphic. |
+| Hand-Mimicking Robot | Portfolio slide 8 prototype photo and both original embedded clips from slide 9. |
+| 4-DOF Humanoid Arm | Portfolio slide 15 prototype photograph and CAD view. Team and GUC credit are taken from the project poster on slide 16; the poster is not published. |
+| BlueROV2 Visual Servoing | Portfolio slides 11–13 and Personal Presentation slides 6–7 contain the same three unique clips. Personal slide 7 supplies the underwater still. The site publishes each clip once and masks/crops incidental people where applicable. This is not the search-and-recovery project. |
+| Multi-UAV planning | Portfolio slide 18 original path plot. Project credits are in the [team repository](https://github.com/HadiElnemr/UAVs-Task-Assignment-and-Path-Planning). |
+| BlueROV2 Search and Recovery | Personal Presentation slide 10 original underwater detection still and gripper CAD render. Credits: David Eskoundos and Shubh Singhal, CIRTESU, Universitat Jaume I. The slide's external videos are not republished. |
+
+The six embedded project clips were converted to H.264 MP4 with browser playback controls, lazy media loading, poster images, and descriptive captions. The web copies omit audio. Neither raw deck, the thesis PDF, its original private repository, the unapproved NTNU poster or thesis videos, private preview files, nor unpublished Exechon/Kinematic model imagery is bundled here.

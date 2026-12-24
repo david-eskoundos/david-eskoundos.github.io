@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7f7">
-  <meta name="description" content="David Eskoundos, robotics PhD candidate at LS2N and IMT Atlantique. Research in parallel-robot mechanics and marine robotics.">
+  <meta name="description" content="David Eskoundos, robotics PhD candidate at LS2N and IMT Atlantique. Research on the elastic behaviour and assembly of overconstrained parallel robots, and projects in marine robotics.">
   <title>David Eskoundos | Robotics Research</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,7 +30,7 @@
       <div class="hero-content">
         <h1>David Eskoundos</h1>
         <p class="role">Robotics PhD Candidate<br>LS2N &amp; IMT Atlantique, Nantes</p>
-        <p class="intro">I study how parallel robots deform under load and how that affects their assembly. My work in marine robotics focused on coordinating a surface vehicle, a tethered underwater robot, and their winch.</p>
+        <p class="intro">My PhD research focuses on the elastic behaviour and assembly conditions of overconstrained parallel robots. I study how geometric deviations and elastic deformation affect assembly.</p>
         <div class="actions">
           <a class="button" href="assets/cv.pdf" download="David_Eskoundos_CV.pdf">Download CV (PDF)</a>
           <a class="text-link" href="cv.html">View Full CV</a>
@@ -42,11 +42,17 @@
     <section class="work-surface" aria-labelledby="selected-work">
       <div class="wrap work-content">
         <h2 class="work-heading" id="selected-work" tabindex="-1">Selected Work</h2>
+        <section id="research" class="research-lead" aria-labelledby="research-lead-title">
+          <p class="work-label">Doctoral Research · LS2N &amp; IMT Atlantique</p>
+          <h3 id="research-lead-title"><a href="research.html">Parallel-Robot Mechanics</a></h3>
+          <p>How do geometric deviations and elastic deformation affect the assembly of overconstrained parallel robots? My current work focuses on Exechon-type mechanisms.</p>
+          <a class="text-link" href="research.html">Explore My PhD Research</a>
+        </section>
         <div class="work-grid">
           <section id="projects" class="work-item work-featured">
-            <p class="work-label">Featured Project</p>
+            <p class="work-label">Featured Engineering Project</p>
             <h3><a href="projects/usv-rov-winch.html">USV–ROV–Winch Coordination</a></h3>
-            <p>I built the project-specific ROS 2 stack for the surface vehicle, underwater robot, and winch, tying vehicle control, telemetry, cameras, joystick input, and tether sensing into a single PyQt5 operator interface.</p>
+            <p>I developed the full project-specific ROS 2 stack for cooperative control of an ROV–USV–winch system. This included a PyQt5 human–machine interface, a tether-aware winch controller, and a switch-based USV following method.</p>
             <figure class="work-figure">
               <img src="assets/pool-square-test.webp" width="1120" height="505" loading="lazy" alt="Yellow surface vehicle carrying the winch beside the tethered blue underwater robot in the test pool">
               <figcaption>Square-path pool test with the winch active and the surface vehicle stationary (Run B). Source: David Eskoundos’s master’s thesis, Fig. 8.9.</figcaption>
@@ -55,22 +61,18 @@
           <section class="work-item work-secondary" id="bluerov2">
             <p class="work-label">Engineering Project</p>
             <h3><a href="projects/bluerov2-search-and-recovery.html">Underwater Search and Recovery with BlueROV2</a></h3>
-            <p>At CIRTESU, our team combined computer vision, ROS 2 control, and a custom 3D-printed gripper to grasp a submerged box in pool trials.</p>
-          </section>
-          <section id="research" class="work-item work-secondary">
-            <p class="work-label">Doctoral Research</p>
-            <h3><a href="research.html">Parallel-Robot Mechanics</a></h3>
-            <p>How do small manufacturing errors and elastic deformation affect whether a stiff parallel robot can be assembled?</p>
+            <p>At CIRTESU, we used YOLOv5 and ROS 2 to detect a submerged box and align BlueROV2 with its handle. An operator guided the final approach, and we successfully grasped the handle on multiple attempts.</p>
+            <figure class="work-figure recovery-thumb"><img src="assets/projects/sar-detection.webp" width="600" height="450" loading="lazy" decoding="async" alt="The ROV camera shows a detection box around the submerged target"><figcaption>Underwater camera still showing the detected target box at CIRTESU.</figcaption></figure>
           </section>
         </div>
         <section class="work-more" aria-labelledby="more-projects">
           <h3 id="more-projects">More Projects</h3>
           <ul class="project-index" role="list">
-            <li><a href="cv.html#project-visual-servoing">BlueROV2 Visual Servoing</a><p>Buoy tracking with an alpha–beta filter and PID control.</p></li>
-            <li><a href="cv.html#project-eureka">Eureka: LLM-Generated Reward Functions</a><p>Gemma-generated rewards for reinforcement learning in Isaac Gym.</p></li>
-            <li><a href="cv.html#project-hand">Hand-Mimicking Robot</a><p>Image processing and deep learning to mimic hand motion.</p></li>
-            <li><a href="cv.html#project-arm">4-DOF Humanoid Arm</a><p>Modeling and control for tremor assistance.</p></li>
-            <li><a href="cv.html#project-uav">Multi-UAV Target Assignment and Path Planning</a><p>Seven optimization techniques for assigning targets and planning paths.</p></li>
+            <li class="project-index-card"><a href="projects/bluerov2-visual-servoing.html"><img src="assets/projects/visual-servoing-pool.webp" width="495" height="880" loading="lazy" decoding="async" alt=""><span>BlueROV2 Visual Servoing</span></a><p>Buoy tracking with an alpha–beta filter and PID control.</p></li>
+            <li class="project-index-card"><a href="projects/eureka.html"><img src="assets/projects/eureka-simulation.webp" width="440" height="248" loading="lazy" decoding="async" alt=""><span>Eureka: LLM-Generated Reward Functions</span></a><p>Gemma-generated rewards for reinforcement learning in Isaac Gym.</p></li>
+            <li class="project-index-card"><a href="projects/hand-mimicking-robot.html"><img src="assets/projects/hand-prototype.webp" width="850" height="793" loading="lazy" decoding="async" alt=""><span>Hand-Mimicking Robot</span></a><p>Image processing and deep learning to mimic hand motion.</p></li>
+            <li class="project-index-card"><a href="projects/humanoid-arm.html"><img src="assets/projects/humanoid-arm-prototype.webp" width="1110" height="838" loading="lazy" decoding="async" alt=""><span>4-DOF Humanoid Arm</span></a><p>Modeling and control for tremor assistance.</p></li>
+            <li class="project-index-card"><a href="projects/multi-uav-planning.html"><img src="assets/projects/multi-uav-paths.webp" width="640" height="480" loading="lazy" decoding="async" alt=""><span>Multi-UAV Target Assignment and Path Planning</span></a><p>Multi-UAV target assignment and path planning as a multiple travelling salesman problem.</p></li>
             <li><a href="cv.html#projects">All Nine CV Projects</a><p>Includes the robot vacuum and warehouse follow-me robot.</p></li>
           </ul>
         </section>
@@ -90,13 +92,13 @@
               <h3>Robotics PhD Candidate</h3>
               <p class="cv-date"><time datetime="2025-09">Sep 2025</time> to Present</p>
               <p class="cv-meta">LS2N / IMT Atlantique</p>
-              <p>I study the elastic behaviour and assembly of overconstrained parallel robots in the ANR RAPHy project.</p>
+              <p>I study the elastic behaviour and assembly conditions of overconstrained parallel robots in the ANR RAPHy project.</p>
             </li>
             <li class="cv-entry">
               <h3>Master’s Thesis Intern</h3>
               <p class="cv-date"><time datetime="2025-02">Feb</time> to <time datetime="2025-07">Jul 2025</time></p>
               <p class="cv-meta">Laboratoire COSMER</p>
-              <p>I developed a control strategy and operator interface for a surface vehicle, its tethered underwater robot, and the winch.</p>
+              <p>I developed a control strategy and a human–machine interface for cooperative control of an ROV–USV–winch system.</p>
             </li>
             <li class="cv-entry">
               <h3>Factory Automation Engineering Intern</h3>
@@ -159,7 +161,7 @@
             <p class="paper-meta">Conference paper · ICINCO 2026, Vol. 1, <span class="page-range">pp. 422–429</span></p>
             <h3>Influence of FEA Modeling Parameters on the Accuracy of Robot-Link Compliance Identification</h3>
             <p>David Eskoundos, Anatol Pashkevich, Kevin Subrin, and Stéphane Caro</p>
-            <p>A cantilever beam provides an analytical reference for testing how mesh resolution across the beam and around virtual sensors, and the choice of finite elements, affect estimates of robot-link compliance.</p>
+            <p>We used a cantilever beam with an analytical Timoshenko model to assess how global mesh resolution, local mesh resolution around the virtual sensor, and element type affect identification of the 6 × 6 robot-link compliance matrix.</p>
             <p class="paper-links">
               <a href="https://www.scitepress.org/Papers/2026/152211/152211.pdf">Read Paper (PDF)</a>
               <a href="https://www.scitepress.org/Link.aspx?doi=10.5220/0015221100004979" aria-label="Publisher record for the ICINCO paper">Publisher record</a>
@@ -171,9 +173,9 @@
             <p class="paper-meta">Journal article · <cite>Ocean Engineering</cite>, Vol. 362, article 126430, 2026</p>
             <h3>New cooperative control strategies for trajectory and positioning of a surface and an underwater tethered robots system</h3>
             <p>Charly Peraud, David Eskoundos, Cédric Anthierens, and Vincent Hugel</p>
-            <p>Describes how the surface vehicle uses active tether management to follow the underwater robot and estimate its position relative to the surface vehicle.</p>
+            <p>We studied how the surface vehicle can use active tether management to follow the underwater robot and estimate its relative position.</p>
             <p class="paper-links">
-              <a href="https://www.sciencedirect.com/science/article/pii/S002980182602264X" aria-label="Publisher record for the Ocean Engineering article">Publisher record</a>
+              <a href="https://www.sciencedirect.com/science/article/abs/pii/S002980182602264X" aria-label="Publisher record for the Ocean Engineering article">Publisher record</a>
               <a href="https://doi.org/10.1016/j.oceaneng.2026.126430" aria-label="DOI for the Ocean Engineering article">DOI</a>
               <a href="projects/usv-rov-winch.html#related-papers">Case study</a>
             </p>
@@ -182,7 +184,7 @@
             <p class="paper-meta">Preprint · 2025</p>
             <h3>Design of a Smart Tether Winch for an Autonomous ROV/USV System</h3>
             <p>Charly Peraud, David Eskoundos, Cédric Anthierens, and Vincent Hugel</p>
-            <p>Describes the winch and the V-shaped tether sensor near the underwater robot, and how they work together to adjust the amount of cable in the water. The design was tested in water tanks.</p>
+            <p>We describe a motorised winch and a compliant V-shape tether sensor that work together to regulate the amount of cable in the water. The design was tested in water tanks.</p>
             <p class="paper-links">
               <a href="https://hal.science/hal-05248903v1">HAL record</a>
               <a href="https://scanr.enseignementsup-recherche.gouv.fr/publications/halhal-05248903">Metadata (scanR)</a>
@@ -193,12 +195,12 @@
         <aside class="profile-manuscript" aria-labelledby="manuscript-title">
           <p class="paper-meta">Submitted to IFAC</p>
           <h3 id="manuscript-title">Elasto-Static Modeling of Exechon PKM considering Link and Joint Stiffness</h3>
-          <p><a class="text-link" href="research.html#manuscripts-under-review">Manuscripts Under Review</a></p>
+          <p><a class="text-link" href="research.html#submitted-manuscript">Submitted Manuscript</a></p>
         </aside>
       </div>
     </section>
     <section class="contact-band" id="contact"><div class="wrap editorial">
-      <div><h2>Contact</h2><p>Based in Nantes, France.</p></div>
+      <div><h2>Contact</h2><p>Based in Nantes, France. If you have a question, need help, or would like to discuss my results, <a href="mailto:davideskoundos@gmail.com">get in touch</a> or <a href="#publications">read my published papers</a>.</p></div>
       <address><ul class="contact-list">
         <li><a href="mailto:davideskoundos@gmail.com">davideskoundos@gmail.com</a></li>
         <li><a href="tel:+33759612233">+33 7 59 61 22 33</a></li>

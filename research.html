@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7f7">
-  <meta name="description" content="David Eskoundos's doctoral research on elastic behavior and assembly in overconstrained parallel robots, part of the RAPHy project at LS2N and IMT Atlantique.">
+  <meta name="description" content="David Eskoundos's doctoral research on the elastic behaviour and assembly conditions of overconstrained parallel robots at LS2N and IMT Atlantique.">
   <title>Parallel-Robot Mechanics | David Eskoundos</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,26 +31,27 @@
         <a class="breadcrumb" href="./#research">Back to Research</a>
         <h1>Parallel-Robot Mechanics</h1>
         <p class="article-context">Doctoral Research at LS2N &amp; IMT Atlantique</p>
-        <p class="intro">Extra constraints can make a parallel robot stiffer, but they can also make it harder to assemble. My PhD investigates how small geometric errors and elastic deformation affect whether these robots can be assembled.</p>
+        <p class="intro">My PhD research focuses on the elastic behaviour and assembly conditions of overconstrained parallel robots. I study how geometric deviations and elastic deformation affect assembly.</p>
       </header>
       <div class="article-text">
         <div class="article-body">
           <section>
             <h2>Why Assembly Gets Complicated</h2>
-            <p>In a parallel robot, several chains connect the base to one moving platform. An overconstrained design adds constraints beyond those needed to guide the intended motion. If the real parts differ slightly from their nominal dimensions, the chains may not line up unless some parts deform. The research asks when assembly is possible and how to account for that deformation.</p>
-            <p>This work is part of RAPHy, a project that studies lightweight, stiff parallel robots for machining and drilling large structures.</p>
+            <p>In a parallel robot, several chains connect the base to one moving platform. An overconstrained design adds constraints beyond those needed to guide the intended motion. Manufacturing and assembly deviations can make the chains geometrically incompatible. Elastic deformation can accommodate some of that mismatch. I study when assembly is possible and how to model the deformation.</p>
+            <p>My doctoral work focuses on Exechon-type parallel kinematic machines, where the flexibility of the links and joints matters when estimating stiffness.</p>
+            <p>I do this work within ANR RAPHy. The funded project studies lightweight, stiff, overconstrained parallel-robot architectures for machining and drilling large structures.</p>
             <ul class="details-list">
               <li><a href="https://anr.fr/Project-ANR-23-CE10-0004">Official ANR record for RAPHy</a></li>
             </ul>
           </section>
           <section id="published-research">
             <h2>Published Research</h2>
-            <p>Compliance measures how a part moves under forces and moments. The paper below studies compliance in a single robot link; my ongoing PhD work above asks how deformation affects assembly in a complete parallel robot.</p>
+            <p>Compliance relates forces and moments to displacement and rotation. The published work below studies one robot link. It is separate from my doctoral work on assembly of the complete mechanism.</p>
             <div class="paper">
               <p class="paper-meta">Conference paper · ICINCO 2026, Vol. 1, <span class="page-range">pp. 422–429</span></p>
               <h3>Influence of FEA Modeling Parameters on the Accuracy of Robot-Link Compliance Identification</h3>
               <p>David Eskoundos, Anatol Pashkevich, Kevin Subrin, and Stéphane Caro</p>
-              <p>A cantilever beam provides an analytical reference for testing how mesh resolution across the beam and around virtual sensors, and the choice of finite elements, affect estimates of robot-link compliance.</p>
+              <p>We used a cantilever beam with an analytical Timoshenko model to assess how global mesh resolution, local mesh resolution around the virtual sensor, and element type affect identification of the 6 × 6 robot-link compliance matrix.</p>
               <div class="benchmark-note" id="published-benchmark">
                 <h4>Published Cantilever Benchmark</h4>
                 <p>Figure 2 shows the idealized robot link as a cantilever with a virtual sensor at its free end. The analytical beam model provides the reference for evaluating the finite element estimates.</p>
@@ -63,10 +64,15 @@
               </p>
             </div>
           </section>
-          <section id="manuscripts-under-review">
-            <h2>Manuscripts Under Review</h2>
+          <section id="submitted-manuscript">
+            <span id="manuscripts-under-review" aria-hidden="true"></span>
+            <h2>Submitted Manuscript</h2>
             <h3>Elasto-Static Modeling of Exechon PKM considering Link and Joint Stiffness</h3>
             <p class="manuscript-status">Submitted to IFAC</p>
+          </section>
+          <section id="research-contact">
+            <h2>Questions About the Work?</h2>
+            <p>If you need help with a related problem or would like to discuss my results, <a href="mailto:davideskoundos@gmail.com">contact me</a> or <a href="./#publications">browse my published papers</a>.</p>
           </section>
         </div>
       </div>

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f7f7">
-  <meta name="description" content="David Eskoundos's master's thesis project: a ROS 2 software stack and PyQt5 operator interface for a surface vehicle, tethered underwater vehicle, and winch.">
+  <meta name="description" content="David Eskoundos's master's thesis on cooperative control of an ROV–USV–winch system using ROS 2, PyQt5, tether-aware control, and pool tests.">
   <title>USV–ROV–Winch Coordination | David Eskoundos</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
@@ -31,7 +31,7 @@
         <a class="breadcrumb" href="../#projects">Back to Projects</a>
         <h1>USV–ROV–Winch Coordination</h1>
         <p class="article-context">2025 Master's Thesis at Laboratoire COSMER, Université de Toulon</p>
-        <p class="intro">I wrote the project-specific software and built the full ROS 2 stack for the surface vehicle, underwater vehicle, and winch. The PyQt5 operator interface brought their controls and feedback together.</p>
+        <p class="intro">I developed the full project-specific ROS 2 stack for cooperative control of an ROV–USV–winch system. This included a PyQt5 human–machine interface, a tether-aware winch controller, and a switch-based USV following method.</p>
       </header>
       <figure class="marine-hero">
         <img src="../assets/pool-square-test.webp" width="1120" height="505" fetchpriority="high" alt="Yellow surface vehicle carrying the winch beside the tethered blue underwater robot in the test pool">
@@ -41,20 +41,26 @@
         <div class="article-body">
           <section>
             <h2>The Coordination Problem</h2>
-            <p>The uncrewed surface vehicle (USV) carries the winch. The remotely operated vehicle (ROV) carries out the underwater inspection. The winch adjusts the amount of tether in the water. As the ROV moves, keeping an appropriate tether length requires coordinating the surface vehicle's motion and the winch instead of treating them as separate tasks.</p>
+            <p>In the intended inspection setup, the uncrewed surface vehicle (USV) carries the winch and the tethered remotely operated vehicle (ROV) performs the underwater task. As the ROV moves, the winch adjusts the cable length in the water. Coordinating it with the USV helps manage slack without constraining the ROV’s motion. I tested the system in tanks and a pool, not during a sea inspection.</p>
+            <figure class="project-figure"><a class="figure-link" href="../assets/projects/whole-system-full.webp" aria-label="Open the full-size figure"><img src="../assets/projects/whole-system-preview.webp" width="920" height="518" fetchpriority="high" decoding="async" alt="Thesis system overview labeling the surface vehicle, winch, underwater vehicle, tether sensing, and wireless ground-station link"></a><figcaption>Complete system overview. The surface vehicle carries the winch and antenna; the instrumented tether connects to the BlueROV2, and Wi-Fi links the surface vehicle to the operator PC. Local lab addresses are omitted. Source: David Eskoundos's master's thesis, Fig. 4.1, printed p. 18. <a href="../assets/projects/whole-system-full.webp">View the full-size figure</a>.</figcaption></figure>
           </section>
           <section>
             <h2>What I Worked On</h2>
-            <p>I wrote the project-specific software and built the full ROS 2 stack for the surface vehicle, underwater vehicle, and winch. I implemented the nodes for vehicle control, telemetry, cameras, joystick input, tether sensing, and winch control, and integrated them with the PyQt5 operator interface.</p>
+            <p>I implemented the project-specific nodes for vehicle control, telemetry, cameras, joystick input, and winch control. I integrated the existing V-shape sensor outputs with the vehicle and winch control nodes and the HMI.</p>
             <div class="architecture-block" id="system-architecture">
               <h3>ROS 2 System Architecture</h3>
               <p class="architecture-caption">The PyQt5 interface displays vehicle telemetry and camera feeds and sends operator commands. ROS 2 topics connect the surface and underwater vehicle controllers, the tether sensors, and the Arduino-driven winch, whose controller uses tether measurements to adjust cable speed.</p>
-              <p class="architecture-credit">Source: David Eskoundos's master's thesis, Fig. 7.1, printed p. 50.</p>
+              <figure class="project-figure architecture-figure">
+                <a class="figure-link" href="../assets/projects/ros2-architecture-full.png" aria-label="Open the full-size ROS 2 architecture diagram">
+                  <img src="../assets/projects/ros2-architecture-1280.webp" srcset="../assets/projects/ros2-architecture-640.webp 640w, ../assets/projects/ros2-architecture-1280.webp 1280w" sizes="(max-width: 820px) calc(100vw - 2rem), 768px" width="1280" height="1135" loading="lazy" decoding="async" alt="ROS 2 node-and-topic diagram grouping the ROV, USV, joystick, operator interface, V-shaped tether sensing, and winch.">
+                </a>
+                <figcaption>Original ROS 2 node and topic diagram. Source: David Eskoundos's master's thesis, Fig. 7.1, printed p. 50. <a href="../assets/projects/ros2-architecture-full.png">Open full-size diagram (5,476 × 4,856)</a>.</figcaption>
+              </figure>
             </div>
-            <p>The stack built on COSMER's existing surface vehicle and winch hardware and the BlueROV2. The vehicles already used BlueOS, and the BlueROV2's Pixhawk ran ArduSub. I used upstream MAVROS and Madgwick filtering, and integrated signals from Charly Peraud's existing V-shaped tether sensing rig and processing software into the operator interface and control loops.</p>
+            <p>I built on COSMER's surface vehicle and winch hardware and the existing BlueROV2. The vehicles used BlueOS, and the BlueROV2's Pixhawk ran ArduSub. I used upstream MAVROS and Madgwick filtering. Charly Peraud developed the existing V-shape sensing rig and processing software, and Romain Asso set up and calibrated the USV’s dual GPS.</p>
             <div class="hmi-example" id="winch-hmi">
               <h3>Operator Interface: Winch Tab</h3>
-              <p>In the Winch tab, the operator could monitor deployed cable length, commanded and measured cable speed, and both switch states. They could enable the winch controller, send a speed command, or stop the winch by sending a zero-speed command.</p>
+              <p>I used the Winch tab to expose deployed cable length, commanded and measured cable speed, and both switch states. An operator could enable the controller, send a speed command, or send a zero-speed command to stop the winch.</p>
               <figure class="hmi-figure">
                 <div class="hmi-detail">
                   <img src="../assets/hmi-winch-measurements.webp" width="584" height="226" loading="lazy" alt="Winch Measurements: 4.304 meters of cable; commanded speed 0.150 and measured speed 0.154 meters per second; both tether switches off">
@@ -65,18 +71,18 @@
                 <figcaption>Details from the Winch tab; empty panel space omitted. Source: David Eskoundos's master's thesis, Fig. 5.5, printed p. 36. <a href="../assets/hmi-winch-tab.webp">View the full-size screenshot</a>.</figcaption>
               </figure>
             </div>
-            <p>I developed a two-stage winch controller. The outer loop uses the measured distance between two tether buoys to set a cable speed. An Arduino-based feed-forward and PID loop then tracks that speed as the winch pays out or reels in.</p>
+            <p>I developed a two-stage winch controller. The outer PD loop uses the inter-buoy distance measured by the V-shape sensor to set the desired cable speed. An inner Arduino-based feedforward and PID loop tracks that speed during payout or retrieval.</p>
             <p>I also implemented a following method that uses two mechanical switches to sense whether the tether is pulling left or right. The surface vehicle uses those signals to adjust its heading and uses cable length as a rough estimate of separation for forward motion.</p>
           </section>
           <section>
             <h2>Experiments and Limits</h2>
-            <p>In winch motor tests, commanded speeds ranged from 0.1 to 0.5&nbsp;m/s for payout and from 0.1 to 0.3&nbsp;m/s for retrieval. Cable-speed tracking had a root-mean-square error of 0.0218&nbsp;m/s and a maximum absolute error of 0.1508&nbsp;m/s. These measure the winch response to speed commands, not vehicle tracking or tether tension.</p>
-            <p>In the test pool, the team compared runs with and without active winch control while the ROV traced a 4-by-4-meter square at about 1&nbsp;m depth. With the winch inactive, an operator manually piloted the USV to follow the ROV, and the tether went slack and tangled. Of the three active-winch runs, one used a manually following USV and two held it stationary. No knots or thruster entanglement were observed in those three runs.</p>
-            <p>In a separate pool trial, the switch-based controller turned the USV toward the ROV, but a right-switch response overshot and triggered repeated corrections. Using cable length to set forward motion produced a zigzag path. This was a controlled proof of concept; the thesis reports no sea trials.</p>
+            <p>In the winch motor tests, we commanded 0.1 to 0.5&nbsp;m/s for payout and 0.1 to 0.3&nbsp;m/s for retrieval. From the logs, the root-mean-square cable-speed tracking error was 0.0218&nbsp;m/s and the maximum absolute error was 0.1508&nbsp;m/s. These numbers measure cable-speed tracking, not vehicle tracking or tether tension.</p>
+            <p>In the pool, we compared runs with and without active winch control while the ROV traced a 4&nbsp;m × 4&nbsp;m square at about 1&nbsp;m depth. With the winch inactive, an operator manually piloted the USV to follow the ROV, and the tether went slack and tangled. Of the three active-winch runs, one used a manually following USV and two held it stationary. We observed no knots or thruster entanglement in those three runs. The USV setups differed, so this was not a like-for-like comparison of the winch alone.</p>
+            <p>In a separate pool trial, the switch-based controller turned the USV toward the ROV. The response to the right switch overshot and triggered repeated heading corrections. Using cable length to set forward motion produced a zigzag path. These were pool tests; the thesis reports no sea trials.</p>
           </section>
           <section>
             <h2>People and Credits</h2>
-            <p>Raúl Marín Prades, Cédric Anthierens, and Charly Peraud supervised the thesis. The 2025 MIR Symposium poster lists David Eskoundos, Charly Peraud, Cédric Anthierens, and Raúl Marín, with Université de Toulon and Universitat Jaume I affiliations.</p>
+            <p>Raúl Marín Prades, Cédric Anthierens, and Charly Peraud supervised the thesis. The 2025 MIR Annual Symposium poster presented at NTNU credits David Eskoundos, Charly Peraud, Cédric Anthierens, and Raúl Marín, with Université de Toulon and Universitat Jaume I affiliations.</p>
           </section>
           <section id="related-papers">
             <h2>Related Papers</h2>
@@ -85,9 +91,9 @@
                 <p class="paper-meta">Journal article · <cite>Ocean Engineering</cite>, Vol. 362, article 126430, 2026</p>
                 <h3>New cooperative control strategies for trajectory and positioning of a surface and an underwater tethered robots system</h3>
                 <p>Charly Peraud, David Eskoundos, Cédric Anthierens, and Vincent Hugel</p>
-                <p>Describes how the surface vehicle uses active tether management to follow the underwater robot and estimate its position relative to the surface vehicle.</p>
+                <p>We studied how the surface vehicle can use active tether management to follow the underwater robot and estimate its relative position. For this article, the publisher credits my contributions as Software, Resources, Methodology, and Data curation.</p>
                 <p class="paper-links">
-                  <a href="https://www.sciencedirect.com/science/article/pii/S002980182602264X" aria-label="Publisher record for the Ocean Engineering article">Publisher record</a>
+                  <a href="https://www.sciencedirect.com/science/article/abs/pii/S002980182602264X" aria-label="Publisher record for the Ocean Engineering article">Publisher record</a>
                   <a href="https://doi.org/10.1016/j.oceaneng.2026.126430" aria-label="DOI for the Ocean Engineering article">DOI</a>
                 </p>
               </li>
@@ -95,7 +101,7 @@
                 <p class="paper-meta">Preprint · 2025</p>
                 <h3>Design of a Smart Tether Winch for an Autonomous ROV/USV System</h3>
                 <p>Charly Peraud, David Eskoundos, Cédric Anthierens, and Vincent Hugel</p>
-                <p>Describes the winch and the V-shaped tether sensor near the underwater robot, and how they work together to adjust the amount of cable in the water. The design was tested in water tanks.</p>
+                <p>We describe a motorised winch and a compliant V-shape tether sensor that work together to regulate the amount of cable in the water. The design was tested in water tanks.</p>
                 <p class="paper-links">
                   <a href="https://hal.science/hal-05248903v1">HAL record</a>
                   <a href="https://scanr.enseignementsup-recherche.gouv.fr/publications/halhal-05248903">Metadata (scanR)</a>

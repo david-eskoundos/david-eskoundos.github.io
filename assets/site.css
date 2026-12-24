@@ -222,3 +222,50 @@ address { font-style: normal; }
 .project-index { padding: 0; margin: .3rem 0 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); column-gap: clamp(1.2rem, 4vw, 2.75rem); row-gap: .55rem; }
 .project-index a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 750; padding-block: .25rem; line-height: 1.35; }
 .project-index p { font-size: .92rem; max-width: 41ch; }
+
+/* Project follow-up: research lead, standalone case studies, and media. */
+.research-lead { margin-bottom: clamp(1.6rem,4vw,2.75rem); padding: clamp(1rem,3.1vw,2rem); background: var(--paper, #f8fbfb); border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); }
+.research-lead h3 { margin: .25rem 0 .45rem; font: 550 clamp(2rem,4vw,3.05rem)/1.04 var(--serif); letter-spacing: -.025em; }
+.research-lead > p:not(.work-label) { max-width: 65ch; }
+.research-lead .text-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: .25rem; }
+.research-lead ~ .work-grid .work-featured { grid-row: auto; }
+.recovery-thumb { margin-top: .9rem; max-width: 26rem; }
+.recovery-thumb img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 48%; }
+.project-index { row-gap: 1rem; }
+.project-index-card { min-width: 0; border-top: 1px solid var(--line); }
+.project-index-card > a { display: grid; row-gap: .55rem; width: 100%; padding-top: .6rem; margin-bottom: .2rem; }
+.project-index-card > a img { display: block; width: 100%; aspect-ratio: 16 / 8.5; object-fit: cover; background: #e4ecec; border: 1px solid var(--line); }
+.project-index-card > a[href$="multi-uav-planning.html"] img { object-fit: contain; background: #fcfcfc; }
+.project-index-card > a[href$="bluerov2-visual-servoing.html"] img { object-position: 50% 68%; }
+.project-kicker { color: var(--accent); font-size: .86rem; font-weight: 800; margin-bottom: .6rem; }
+.project-case .article-head h1 { max-width: 19ch; }
+.project-layout { display: grid; grid-template-columns: minmax(0,.84fr) minmax(0,1.16fr); gap: clamp(1.65rem,5vw,4.4rem); padding-bottom: clamp(2.5rem,6vw,5rem); align-items: start; }
+.project-story, .project-media { min-width: 0; }
+.project-media > h2 { font-size: clamp(1.78rem, 2.8vw, 2.2rem); margin-bottom: .85rem; }
+.project-figure, .project-video { margin: .3rem 0 1.25rem; min-width: 0; }
+.project-figure img, .project-video video { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+.project-video video { aspect-ratio: 16/9; background: #12272a; }
+.project-video-portrait video { aspect-ratio: auto; }
+.project-figure figcaption, .project-video figcaption { color: var(--body); font-size: .84rem; line-height: 1.55; margin-top: .6rem; }
+.figure-link { display: block; }
+.project-media .project-figure { max-width: 35rem; }
+.project-media .project-figure img[src*="visual-servoing-pool"] { width: min(100%, 18rem); }
+.project-figure + .project-figure, .project-figure + .video-grid { margin-top: 1.55rem; }
+.case-lead-figure { max-width: 38rem; }
+.media-duration { display: inline-block; color: var(--accent); font-size: .79rem; font-weight: 800; margin-left: .35rem; }
+.video-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; align-items: start; }
+.video-grid > .project-video:not(.project-video-portrait) { grid-column: 1 / -1; }
+.architecture-figure { margin: .95rem 0 .3rem; }
+.architecture-figure img { background: white; }
+.project-back { margin-top: .4rem; }
+@media(max-width: 740px) {
+  .project-layout { grid-template-columns: minmax(0,1fr); }
+  .project-media { grid-row: 1; }
+  .project-story { grid-row: 2; }
+}
+@media(max-width: 520px) {
+  .video-grid { grid-template-columns: minmax(0,1fr); }
+  .project-video-portrait video { width: min(100%, 22rem); }
+}
+
+.recovery-gripper { max-width: 19rem; margin-top: 1rem; }
