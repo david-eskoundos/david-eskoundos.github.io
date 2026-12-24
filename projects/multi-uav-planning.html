@@ -31,23 +31,59 @@
         <a class="breadcrumb" href="../#more-projects">Back to Projects</a>
         <p class="project-kicker">2022 · Multi-robot planning</p>
         <h1>Multi‑UAV Target Assignment and Path Planning</h1>
-        <p class="intro">We formulated task assignment and path planning for multiple UAVs as a multiple travelling salesman problem.</p>
+        <p class="intro">We studied how a team of UAVs could divide a set of targets and plan a route for each vehicle. We modelled it as a multiple travelling salesman problem and tested four approaches in simulation.</p>
       </header>
       <div class="project-layout">
         <div class="project-story article-body">
-          <section><h2>My Contribution</h2><p>I worked on multi-UAV task assignment and path planning as part of this team project.</p></section>
-          <section><h2>Tools Used</h2><p>We used Python. The two presentations document four methods: simulated annealing, a genetic algorithm, hybrid ant colony and whale optimisation (ACO–WOA), and hybrid ant colony and dragonfly optimisation. The team repository lists additional scripts, including a standalone particle-swarm demo. It does not establish seven equivalent end-to-end methods.</p></section>
-          <section><h2>Documented Result</h2><p>We produced benchmark scripts and plots of simulated paths. The documented results are simulations. Obstacle avoidance was left for future work.</p></section>
-          <section><h2>Credits</h2><p>Developed by Hadi Elnemr, David Eskoundos (credited as David Michael in the repository), Mohammed Ashraf, and Ahmed Fathy at the German University in Cairo, in a course taught by Omar Shehata. See the <a href="https://github.com/HadiElnemr/UAVs-Task-Assignment-and-Path-Planning">team repository</a>.</p></section>
+          <section>
+            <h2>Two Stages</h2>
+            <ol class="case-steps">
+              <li><strong>Task assignment:</strong> Decide which UAV visits each target and in what order.</li>
+              <li><strong>Path planning:</strong> Keep those assignments and visit orders, then insert and adjust an intermediate waypoint on each leg of the route.</li>
+            </ol>
+            <p>In our multiple travelling salesman formulation, the UAVs act as the salespeople and the targets as the stops. A route starts at its UAV’s position and ends at its final target, with no required return to base in the model.</p>
+          </section>
+          <section>
+            <h2>Brief vs. Implementation</h2>
+            <p>The brief assumed identical UAVs, stationary targets, limited battery life, and targets with limited lifetimes. The benchmark code uses fixed points for targets and a shared vehicle model. It does not track battery charge, arrival times, or target deadlines, and the path planners do not avoid obstacles.</p>
+            <p>Assignment cost includes travel distance. Depending on the method, it may also penalise activating more UAVs. The model defaults to three tasks per UAV, which simulated annealing checks during assignment; the code does not enforce the cap in the same way across every method.</p>
+          </section>
+          <section>
+            <h2>Methods Compared</h2>
+            <table class="case-methods">
+              <thead><tr><th scope="col">Method</th><th scope="col">Task Assignment</th><th scope="col">Path Planning</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">SA</th><td>Simulated annealing</td><td>Simulated annealing</td></tr>
+                <tr><th scope="row">GA</th><td>Genetic algorithm</td><td>Genetic algorithm</td></tr>
+                <tr><th scope="row">ACO–WOA</th><td>Ant colony optimisation</td><td>Whale optimisation</td></tr>
+                <tr><th scope="row">ACO–DA</th><td>Ant colony optimisation</td><td>Dragonfly algorithm</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section>
+            <h2>Credits and Code</h2>
+            <p>Developed by Hadi Elnemr, David Eskoundos (credited as David Michael in the repository), Mohammed Ashraf, and Ahmed Fathy at the German University in Cairo, in a course taught by Omar Shehata.</p>
+            <p>See <a href="https://hadielnemr.github.io/projects/multi_uav_task_assignment_and_path_planning/">Hadi’s case study</a> and the <a href="https://github.com/HadiElnemr/UAVs-Task-Assignment-and-Path-Planning">team repository</a>. The standalone whale and dragonfly runners use random task assignment, and the particle-swarm script is a separate 2D demo. They are supplementary to the four pipelines above.</p>
+          </section>
           <div class="actions project-back"><a class="text-link" href="../cv.html#project-uav">See this project in the CV</a><a class="text-link" href="../#more-projects">All project pages</a></div>
         </div>
         <section class="project-media" aria-labelledby="media-heading">
           <h2 id="media-heading">Project Visuals</h2>
           <figure class="project-figure"><img src="../assets/projects/multi-uav-paths.webp" width="640" height="480" fetchpriority="high" decoding="async" alt="Colored route segments and markers plotted on a numbered grid"><figcaption>Simulated target assignment and planned paths.</figcaption></figure>
-
-
+          <p class="case-media-link"><a class="text-link" href="#uav-benchmarks">See four simulated route-planning examples.</a></p>
         </section>
       </div>
+      <section class="case-benchmarks" id="uav-benchmarks" aria-labelledby="uav-benchmark-heading">
+        <h2 id="uav-benchmark-heading">Benchmarks and Results</h2>
+        <p>Our Python implementation generates simulated routes and plots them in Matplotlib. The benchmark suite ranges from 5 UAVs and 5 targets on a 10 × 10 grid to 50 UAVs and 70 targets on a 1,000 × 1,000 grid. The two intermediate benchmarks both use 10 UAVs and 15 targets on a 100 × 100 grid, with different starting layouts.</p>
+        <p>All four runs start with the same small benchmark. The simulated annealing path planner then randomises the UAV starting positions; the other three keep the benchmark starts. Red dots are UAV starts and green dots are targets. Coloured lines show the paths via intermediate waypoints. The plots show different route choices; they are not a performance ranking or field-test results. Obstacle avoidance was left for future work.</p>
+        <div class="case-plot-grid">
+          <figure class="project-figure"><a class="figure-link" href="../assets/projects/mutapp-benchmark-1-sa.webp" aria-label="View full-size simulated annealing route plot"><img src="../assets/projects/mutapp-benchmark-1-sa.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Simulated annealing route plot on a 10 by 10 grid, with two UAV routes reaching five targets"></a><figcaption><strong>Simulated annealing.</strong> Benchmark 1: 5 UAVs, 5 targets, 10 × 10 grid. The path planner resets the UAV starts.</figcaption></figure>
+          <figure class="project-figure"><a class="figure-link" href="../assets/projects/mutapp-benchmark-1-ga.webp" aria-label="View full-size genetic algorithm route plot"><img src="../assets/projects/mutapp-benchmark-1-ga.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Genetic algorithm route plot on a 10 by 10 grid, with two UAV routes reaching five targets"></a><figcaption><strong>Genetic algorithm.</strong> Benchmark 1: 5 UAVs, 5 targets, 10 × 10 grid.</figcaption></figure>
+          <figure class="project-figure"><a class="figure-link" href="../assets/projects/mutapp-benchmark-1-aco-woa.webp" aria-label="View full-size ant colony and whale optimisation route plot"><img src="../assets/projects/mutapp-benchmark-1-aco-woa.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Ant colony and whale optimisation route plot on a 10 by 10 grid, with four UAV routes reaching five targets"></a><figcaption><strong>Ant colony + whale optimisation.</strong> Benchmark 1: 5 UAVs, 5 targets, 10 × 10 grid.</figcaption></figure>
+          <figure class="project-figure"><a class="figure-link" href="../assets/projects/mutapp-benchmark-1-aco-da.webp" aria-label="View full-size ant colony and dragonfly algorithm route plot"><img src="../assets/projects/mutapp-benchmark-1-aco-da.webp" width="1000" height="1000" loading="lazy" decoding="async" alt="Ant colony and dragonfly algorithm route plot on a 10 by 10 grid, with four UAV routes reaching five targets"></a><figcaption><strong>Ant colony + dragonfly algorithm.</strong> Benchmark 1: 5 UAVs, 5 targets, 10 × 10 grid.</figcaption></figure>
+        </div>
+      </section>
     </article>
   </main>
   <footer class="site-footer"><div class="wrap footer-inner"><span>David Eskoundos</span><a href="../#projects">Back to Projects</a></div></footer>

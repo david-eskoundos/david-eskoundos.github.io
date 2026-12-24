@@ -269,3 +269,22 @@ address { font-style: normal; }
 }
 
 .recovery-gripper { max-width: 19rem; margin-top: 1rem; }
+
+/* Long-form engineering case studies. */
+.case-steps { margin: 0 0 .75rem; padding-left: 1.3rem; color: var(--body); }
+.case-steps li + li { margin-top: .3rem; }
+.case-methods { border-collapse: collapse; width: 100%; margin-top: .75rem; font-size: .87rem; line-height: 1.45; }
+.case-methods th, .case-methods td { border: 1px solid var(--line); padding: .45rem; text-align: start; vertical-align: top; }
+.case-methods thead { background: var(--marine); }
+.case-methods th[scope="row"] { white-space: nowrap; }
+.case-media-link { font-size: .9rem; font-weight: 750; }
+.case-model-figures { border-top: 1px solid var(--line); max-width: 35rem; padding-top: .9rem; }
+.case-model-figures h3 { margin-bottom: .7rem; }
+.case-model-figures .project-figure img { width: min(100%, 24rem); background: white; }
+.case-benchmarks { margin-block: 0 clamp(2.5rem, 6vw, 5rem); border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.case-benchmarks > p { max-width: 72ch; margin-top: .65rem; }
+.case-plot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .25rem clamp(.85rem, 3vw, 2.25rem); margin-top: .7rem; }
+.case-plot-grid > .project-figure { margin: .3rem 0 1.25rem; }
+@media (max-width: 43rem) {
+  .case-plot-grid { grid-template-columns: minmax(0, 1fr); }
+}

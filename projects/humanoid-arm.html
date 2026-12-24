@@ -31,21 +31,46 @@
         <a class="breadcrumb" href="../#more-projects">Back to Projects</a>
         <p class="project-kicker">2022 · Modeling and control</p>
         <h1>4-DOF Humanoid Arm</h1>
-        <p class="intro">We wanted to model and control a four-degree-of-freedom humanoid right arm as a prototype for tremor assistance.</p>
+        <p class="intro">We adapted the right arm of a Poppy humanoid and built a four-degree-of-freedom bench prototype to explore tremor assistance.</p>
       </header>
       <div class="project-layout">
         <div class="project-story article-body">
-          <section><h2>My Contribution</h2><p>I worked on the team project. We modeled and controlled the arm using Simscape Multibody and used cubic polynomials to plan joint trajectories.</p></section>
-          <section><h2>Tools Used</h2><p>MATLAB and Simscape Multibody for simulation, SOLIDWORKS for CAD, Fritzing for the circuit design, and cubic polynomials for joint trajectory planning.</p></section>
-          <section><h2>Documented Result</h2><p>We produced a kinematic model, simulated the planned joint trajectories, and built a bench prototype. This was a bench prototype, not a clinical evaluation.</p></section>
-          <section><h2>Credits</h2><p>Team: Ahmed Fathy, David Eskoundos (credited as David Micheal on the project poster), Hadi Elnemr, and Mohammed Ashraf, German University in Cairo. The project materials identify the Multirobot Systems Lab.</p></section>
+          <section>
+            <h2>Course Brief</h2>
+            <p>For our robotics course at the German University in Cairo (GUC), we researched service robots for older adults and chose to adapt a Poppy arm for people with tremor. Picking up a bottle, pouring water, and grasping small or fragile objects gave us concrete motions to design around. These were design goals, not tasks validated with users.</p>
+          </section>
+          <section>
+            <h2>Mechanical Design</h2>
+            <p>We started from the <a href="https://www.poppy-project.org/en/about/">open-source Poppy platform</a>, which originated in Inria’s Flowers lab. We kept the humanoid right-arm layout and replaced the original hand with a custom gripper. We iterated the gripper in SOLIDWORKS, then 3D-printed the parts and assembled the bench prototype.</p>
+          </section>
+          <section>
+            <h2>Electronics and Control</h2>
+            <p>Four high-torque servos drove the arm joints. A fifth servo opened and closed the gripper; it was separate from the four arm degrees of freedom. An Arduino Nano controlled all five servos, and a 5 V, 10 A supply powered the setup. We laid out the circuit in Fritzing.</p>
+          </section>
+          <section>
+            <h2>Kinematics and Simulation</h2>
+            <p>We assigned coordinate frames along the arm and used Denavit–Hartenberg parameters to map joint angles to the position of the gripper. We then selected joint positions for an example bottle pick-up and pour. For each joint, we used cubic polynomials to connect positions over time, with position and velocity as boundary conditions.</p>
+            <p>We ran the planned motion in MATLAB Simscape Multibody and compared the simulated end-effector position with the result from our kinematic model. The <a href="#arm-model-figures">frame diagram and comparison plot</a> show the modelling work. <a href="https://hadielnemr.github.io/projects/4_dof_robot_arm/#simulation">See the motion in Hadi’s simulation write-up</a>.</p>
+          </section>
+          <section>
+            <h2>What We Built and Tested</h2>
+            <p>We tested an example trajectory on the physical arm. The test showed how the planned motion translated to the bench prototype. It did not evaluate tremor reduction, safety around users, or clinical effectiveness.</p>
+          </section>
+          <section>
+            <h2>Credits</h2>
+            <p>Team: Ahmed Fathy, David Eskoundos (credited as David Micheal on the project poster), Hadi Elnemr, and Mohammed Ashraf, German University in Cairo. The project materials identify the Multirobot Systems Lab. <a href="https://hadielnemr.github.io/projects/4_dof_robot_arm/">Hadi’s write-up covers the build and exhibition</a>.</p>
+          </section>
           <div class="actions project-back"><a class="text-link" href="../cv.html#project-arm">See this project in the CV</a><a class="text-link" href="../#more-projects">All project pages</a></div>
         </div>
         <section class="project-media" aria-labelledby="media-heading">
           <h2 id="media-heading">Project Visuals</h2>
-          <figure class="project-figure"><img src="../assets/projects/humanoid-arm-prototype.webp" width="1110" height="838" fetchpriority="high" decoding="async" alt="Red-and-black humanoid arm prototype attached to its wooden test mount"><figcaption>Physical right-arm prototype on a test mount.</figcaption></figure>
+          <figure class="project-figure"><img src="../assets/projects/humanoid-arm-prototype.webp" width="1110" height="833" fetchpriority="high" decoding="async" alt="Red-and-black humanoid arm prototype attached to its wooden test mount"><figcaption>Physical right-arm prototype on a test mount.</figcaption></figure>
           <figure class="project-figure"><img src="../assets/projects/humanoid-arm-model.webp" width="1050" height="605" fetchpriority="high" decoding="async" alt="CAD rendering of the arm’s green and grey end-effector assembly"><figcaption>CAD view of the end-effector design shown with the arm model.</figcaption></figure>
-
+          <div class="case-model-figures" id="arm-model-figures">
+            <h3>Kinematic Model and Simulation</h3>
+            <figure class="project-figure"><img src="../assets/projects/humanoid-arm-kinematic-frames.webp" width="297" height="81" loading="lazy" decoding="async" alt="Schematic of four arm joints with coordinate axes drawn at each joint and the end effector"><figcaption>Coordinate frames for the four joints and the end effector.</figcaption></figure>
+            <figure class="project-figure"><img src="../assets/projects/humanoid-arm-simscape-comparison.webp" width="269" height="136" loading="lazy" decoding="async" alt="Line plot comparing end-effector positions from the kinematic model and Simscape across the example trajectory"><figcaption>End-effector position from our kinematic model and Simscape for the same planned motion.</figcaption></figure>
+          </div>
         </section>
       </div>
     </article>
