@@ -22,4 +22,13 @@ Private project files are referenced by filename and section, not distributed wi
 
 ## Standalone project pages
 
-The web CV and portfolio presentations support the five project summaries. Eureka credits the [upstream research](https://eureka-research.github.io/) and distinguishes the student adaptation from the original work. The GUC arm credit and tooling come from the arm poster on Portfolio slide 16. The [Multi-UAV team repository](https://github.com/HadiElnemr/UAVs-Task-Assignment-and-Path-Planning) distinguishes the particle-swarm demo from the full benchmark methods and documents obstacle avoidance as future work. The BlueROV2 visual-servoing account uses the original slide notes and clips, including the ROS 1 label in Personal Presentation slide 6; the search-and-recovery write-up continues to use the separate CIRTESU report.
+The web CV and portfolio presentations support the five project summaries. Eureka credits the [upstream research](https://eureka-research.github.io/) and distinguishes the student adaptation from the original work. The [Multi-UAV team repository](https://github.com/HadiElnemr/UAVs-Task-Assignment-and-Path-Planning) distinguishes the particle-swarm demo from the full benchmark methods and documents obstacle avoidance as future work. The separate BlueROV2 search-and-recovery write-up uses the CIRTESU report.
+
+| Project | Presentation evidence |
+| --- | --- |
+| Eureka | `Formal and Professional Portfolio by Slidesgo.pptx`, slide 5: Isaac Gym demonstration. |
+| Hand-Mimicking Robot | `Formal and Professional Portfolio by Slidesgo.pptx`, slides 8–9: prototype photograph (8) and two bench clips (9). |
+| 4-DOF Humanoid Arm | `Formal and Professional Portfolio by Slidesgo.pptx`, slides 15–16: prototype and CAD views (15); arm poster with GUC team credit and tooling (16). |
+| BlueROV2 Visual Servoing | `Formal and Professional Portfolio by Slidesgo.pptx`, slides 11–13, and `Personal Presentation.pptx`, slides 6–7: three unique visual-servoing clips across both decks. `Personal Presentation.pptx`, slide 6, labels ROS 1; slide 7 supplies the underwater still. |
+| Multi-UAV Target Assignment and Path Planning | `Formal and Professional Portfolio by Slidesgo.pptx`, slide 18: plot of simulated paths. The team repository is not evidence for seven equivalent end-to-end methods. |
+| BlueROV2 Search and Recovery | `Personal Presentation.pptx`, slide 10: detection still and gripper CAD view. The CIRTESU report cited above supports the pool trial claims and team credits. |
