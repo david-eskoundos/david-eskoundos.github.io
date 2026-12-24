@@ -226,7 +226,6 @@ address { font-style: normal; }
 /* Project follow-up: research lead, standalone case studies, and media. */
 .research-lead { margin-bottom: clamp(1.6rem,4vw,2.75rem); padding: clamp(1rem,3.1vw,2rem); background: var(--paper, #f8fbfb); border: 1px solid var(--line); border-inline-start: 4px solid var(--accent); }
 .research-lead h3 { margin: .25rem 0 .45rem; font: 550 clamp(2rem,4vw,3.05rem)/1.04 var(--serif); letter-spacing: -.025em; }
-.research-lead > p:not(.work-label) { max-width: 65ch; }
 .research-lead .text-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: .25rem; }
 .research-lead ~ .work-grid .work-featured { grid-row: auto; }
 .recovery-thumb { margin-top: .9rem; max-width: 26rem; }
@@ -287,4 +286,34 @@ address { font-style: normal; }
 .case-plot-grid > .project-figure { margin: .3rem 0 1.25rem; }
 @media (max-width: 43rem) {
   .case-plot-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Research imagery, compact homepage hero, and media-first case studies. */
+.research-lead { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); grid-template-areas: "heading photo" "copy photo"; align-items: end; gap: 0 clamp(1.1rem, 4vw, 3rem); }
+.research-lead-heading { grid-area: heading; }
+.research-lead-copy { grid-area: copy; align-self: start; }
+.research-lead-copy p { max-width: 65ch; }
+.research-thumb { grid-area: photo; align-self: center; max-width: 23rem; }
+.research-credit { display: block; margin-top: .2rem; }
+.research-visuals { max-width: 41rem; display: grid; gap: clamp(1rem, 2.75vw, 1.6rem); margin-bottom: clamp(1.3rem, 3vw, 2.1rem); }
+.research-cad img { background: var(--white); }
+.research-case .article-head, .project-case .article-head, .recovery-case .article-head, .marine-case .article-head { padding-block: clamp(1.1rem, 3.15vw, 2.6rem) clamp(.9rem, 2.2vw, 1.65rem); }
+.research-case .breadcrumb, .project-case .breadcrumb, .recovery-case .breadcrumb, .marine-case .breadcrumb { margin-bottom: .3rem; }
+.project-case .article-head h1 { font-size: clamp(2.35rem, 6.6vw, 5.1rem); }
+.project-case .project-kicker { margin-bottom: .4rem; }
+.research-case .article-head .intro, .project-case .article-head .intro, .recovery-case .article-head .intro, .marine-case .article-head .intro { margin-top: .75rem; }
+.project-media > h2 { margin-bottom: .55rem; }
+@media (max-width: 43rem) {
+  .hero { grid-template-columns: minmax(0, 1fr) clamp(4.25rem, 20vw, 6.5rem); align-items: center; gap: .7rem .55rem; padding-block: 1.2rem 1.25rem; }
+  .hero-content { display: contents; }
+  .hero-identity { grid-area: 1 / 1; }
+  .hero h1 { font-size: clamp(2.3rem, 10vw, 3.3rem); }
+  .hero .role { font-size: clamp(.89rem, 3.8vw, 1.08rem); }
+  .hero .intro, .hero .actions { grid-column: 1 / -1; margin-top: 0; }
+  .hero .actions { gap: .25rem .65rem; font-size: clamp(.82rem, 3.4vw, .91rem); }
+  .hero .button { padding-inline: .75rem; }
+  .hero .portrait { grid-area: 1 / 2; width: 100%; padding: .25rem .25rem 0 0; }
+  .work-content { padding-top: 1.45rem; }
+  .research-lead { grid-template-columns: minmax(0, 1fr); grid-template-areas: "heading" "photo" "copy"; gap: .55rem; }
+  .project-case .article-head { padding-bottom: .85rem; }
 }
